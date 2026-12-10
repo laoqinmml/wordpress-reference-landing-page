@@ -30,7 +30,8 @@ Never give a complete standalone HTML document when the destination accepts only
    - image aspect ratios and focal points;
    - borders, corners, shadows, and motion.
 4. Use the user's real copy, brand facts, colors, logo, image URLs, and shortcode values. Do not invent certifications, clients, testimonials, factory statistics, contact details, or guarantees.
-5. Note repeated sections and remove them when they add no new conversion or information value.
+5. For visual, style-led products such as eyewear, socks, apparel, or accessories, identify the best-selling and newest styles from the supplied materials. Put the most eye-catching confirmed styles in the hero or the first product section, ideally within the first or second screen, so visitors see them early. Use the user's product imagery and evidence for labels such as “Best Seller” or “New”; do not guess which SKUs are popular or new. If sales or launch information is unavailable, prioritize the styles that are most visually distinctive and avoid making popularity or recency claims.
+6. Note repeated sections and remove them when they add no new conversion or information value.
 
 ## Choose the image workflow
 
@@ -54,6 +55,10 @@ Use the image-generation skill when original photography or product imagery is r
 - Use meaningful `alt` text describing the image's purpose; do not keyword-stuff.
 
 ## Build the page
+
+### Product and SKU sequencing
+
+When the page promotes a range of visual products, sequence the SKUs by customer appeal rather than treating every item as equally prominent. Lead with confirmed best sellers and recent styles, using the hero or the first product section so these styles appear within the first or second screen. Make the product images large and clear enough for visitors to notice differences in shape, color, pattern, or other defining details. Keep product names and meaningful variant details easy to scan. Use “Best Seller,” “New Arrival,” or similar badges only when supported by the user's information. If the user has not identified best sellers or new styles, choose visually distinctive products for early placement without claiming their sales status or launch date.
 
 ### HTML rules
 
@@ -180,6 +185,7 @@ Do not stop at checking whether files exist.
    - theme-overridden heading and button colors;
    - horizontal overflow;
    - duplicate product sections;
+   - whether the most eye-catching, confirmed best-selling or newest styles for visual product ranges appear in the hero or first product section, within the first or second screen;
    - malformed generated products or hands;
    - shortcodes displayed as plain text.
 5. Test menus, tabs, accordions, anchor links, and form placement.
