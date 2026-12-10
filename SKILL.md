@@ -109,6 +109,7 @@ Additional safeguards:
 - Store design tokens on the page root, not `:root`.
 - Use `!important` only for high-risk theme conflicts such as heading colors, link states, button text colors, form controls, or builder-imposed widths.
 - Define normal, `:visited`, `:hover`, `:focus`, and `:active` colors for CTA links because themes frequently override them.
+- Prefer a local system font stack such as `Arial, Helvetica, sans-serif` when consistent cross-browser metrics matter. If a web font is part of the design, keep system fallbacks and verify the page after the font loads. Avoid viewport-relative font sizing such as `vw` or `clamp(...vw...)` when headings and labels must retain the same size across screen resolutions. Use fixed sizes with deliberate breakpoint overrides instead.
 - If the page must escape a Gutenberg content column, use a root-level full-width rule deliberately:
 
 ```css
@@ -122,6 +123,10 @@ Additional safeguards:
 ```
 
 - Respect `prefers-reduced-motion` and include visible keyboard focus.
+- Keep the final responsive overrides after all base and legacy rules. A later desktop declaration can silently undo an earlier mobile rule. Audit the final computed cascade for selectors such as `.factory-grid`, `.credentials-layout`, `.credentials-grid`, and product/category grids.
+- On phones, stack category headers in a clear reading order instead of preserving a desktop three-column row. Keep product grids at two columns when cards remain readable. For logo collections inside a narrow column, use three logos per row, size each mark for the available width, and check that the marks do not become crowded.
+- For mobile section reordering, prefer a clear responsive DOM structure. If CSS grid `order` or `display: contents` is needed, order every relevant child explicitly and verify the resulting reading order and keyboard order. Place the factory image immediately after its introductory copy when that is the intended phone sequence.
+- When columns collapse, reset every nested grid to one column, including certification cards and disclaimers. Check negative image margins and fixed widths because they can push content outside the narrow layout. Use `width:100%`, `max-width:100%`, and non-negative margins where cards must fit.
 
 ### Image sizing rules
 
@@ -149,6 +154,8 @@ Then override only intentional crop containers:
 Use `object-fit: contain` for white-background catalog products when the complete frame must remain visible. Use `cover` for editorial photography. Set `object-position` per asset when the focal point is off-center.
 
 Never rely on `aspect-ratio` alone while an HTML `height` attribute remains effective. Verify the computed display dimensions.
+- Preserve readable text embedded in photographs such as building signage. Use `object-fit:contain` when the whole image must remain visible, or use `cover` with a deliberate `object-position` and crop only after checking the original. For an explicit 4:3 crop that must preserve the top of a building, set both `aspect-ratio:4/3` and `object-position:center top`.
+- A product lightbox should fit the image rather than an oversized decorative panel. Let the image keep intrinsic dimensions with `width:auto` and `height:auto`, cap it to the viewport, and remove panel padding, background and scrolling when the user asks to see only the image. Large source files can use the available viewport, while small files should not be upscaled beyond their natural size.
 
 ### JavaScript isolation rules
 
@@ -158,6 +165,7 @@ Never rely on `aspect-ratio` alone while an HTML `height` attribute remains effe
 - Do not attach broad handlers to all links, buttons, forms, or details on the WordPress page.
 - Keep the upload base URL in one constant.
 - Avoid dependencies unless the existing WordPress environment explicitly provides them.
+- Add scroll reveals only when they improve the page. Keep content visible by default until the script successfully initializes, scope observers to the landing-page root, and honor `prefers-reduced-motion`. For long sections such as a product catalog, use `IntersectionObserver` with `threshold:0` or observe the child cards individually. A positive visibility ratio can never be reached by a section taller than the viewport, leaving the entire section hidden. Always provide a no-observer fallback that leaves content visible.
 - Remove demo form-submission handlers when a real WordPress form plugin replaces the mock form.
 
 ## WordPress form handling
@@ -188,6 +196,12 @@ Do not stop at checking whether files exist.
    - whether the most eye-catching, confirmed best-selling or newest styles for visual product ranges appear in the hero or first product section, within the first or second screen;
    - malformed generated products or hands;
    - shortcodes displayed as plain text.
+   - mobile category headings still laid out as desktop columns;
+   - logo marks that are too small or crowded on phones;
+   - factory and certification sections that are out of sequence or overflowing after the grid collapses;
+   - scroll-reveal sections that remain hidden when they exceed viewport height;
+   - images with important embedded text cropped out;
+   - lightboxes that upscale small source images or show unwanted frame backgrounds and scrollbars.
 5. Test menus, tabs, accordions, anchor links, and form placement.
 6. After every CSS or asset correction, reload and inspect the affected section again.
 
