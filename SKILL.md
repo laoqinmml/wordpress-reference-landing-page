@@ -130,6 +130,14 @@ Additional safeguards:
 
 ### Image sizing rules
 
+#### Choose the download size for each placement
+
+- Inventory header and footer logos, hero images, product previews, partner marks, facility photos, certificates and expanded views. Measure the rendered slot on mobile and desktop, including the visible crop. CSS width and height control layout. The selected resource controls download bytes.
+- Prefer WebP for photography and existing SVG artwork for vector marks. For a raster logo displayed at 144 CSS pixels on a 2× screen, an existing 300-pixel-wide WebP is a suitable candidate. Keep SVGs scalable with a viewBox and reserve their layout dimensions.
+- Retrieve WordPress attachment metadata (`media_details.sizes`) or use `wp_get_attachment_image()` in PHP. Reuse existing variants with the intended aspect ratio. Compare actual file sizes because a smaller intermediate can weigh more than its original. Use existing CDN width transforms only when the site's image service supports them. Create a derivative only for a measured gap in size or quality.
+- Supply width-descriptor `srcset`, a `sizes` value matching the layout at each breakpoint, and a valid `src` fallback. Allow for screen density and the resolution required by a cover crop. Preserve image proportions and reserve space before loading. Keep a separate full-resolution URL for a lightbox and load it on open.
+- Inspect the published page in a fresh mobile and desktop browser context. Check `currentSrc`, rendered size, bytes, lazy loading, logo legibility and the expanded product image. WordPress, cache plugins and CDNs may rewrite the delivered markup. Compare the same device profile before and after, and distinguish measured transfer savings from Lighthouse estimates.
+
 Prevent intrinsic HTML dimensions from stretching images:
 
 ```css
