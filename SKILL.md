@@ -186,6 +186,10 @@ For Fluent Forms, place the requested shortcode exactly, for example:
 
 Scope optional styling through the page root and Fluent Forms classes. Do not reproduce the plugin's full form markup manually. If the page builder's HTML field does not execute shortcodes, instruct the user to place a Fluent Forms widget or Shortcode block at that location.
 
+## SSH access for server-side WordPress maintenance
+
+When server-side inspection or maintenance is explicitly requested, use the documented [SSH connection procedure](references/server-ssh-connection.md). Verify the host key, connect with an interactive PuTTY/Plink prompt or a configured SSH key, and confirm the server identity before running WordPress commands. Never put a server password in command arguments, scripts, logs, or repository files.
+
 ## Validate visually
 
 Do not stop at checking whether files exist.
