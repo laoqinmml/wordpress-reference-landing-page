@@ -188,7 +188,7 @@ Scope optional styling through the page root and Fluent Forms classes. Do not re
 
 ## SSH access for server-side WordPress maintenance
 
-When server-side inspection or maintenance is explicitly requested, use the documented [SSH connection procedure](references/server-ssh-connection.md). Verify the host key, connect with an interactive PuTTY/Plink prompt or a configured SSH key, and confirm the server identity before running WordPress commands. Never put a server password in command arguments, scripts, logs, or repository files.
+When server-side inspection or maintenance is explicitly requested, use the documented [Plink connection procedure](references/server-ssh-connection.md). Verify the host key and confirm the server identity before running WordPress commands. Keep credentials in a user-local file or use a configured SSH key. Never commit a password, private key or credential file.
 
 ## Validate visually
 

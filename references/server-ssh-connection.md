@@ -1,45 +1,39 @@
-# SSH access for server-side WordPress maintenance
+# Server-side WordPress access with Plink
 
-Use this procedure only when the user has requested a server-side WordPress task. Keep the server connection separate from Git-host authentication.
+The established server workflow for this project uses PuTTY Plink in batch mode. A local script reads the server address, account, port and password from a user-local credential file, then invokes Plink directly. The server password is never typed at a PowerShell prompt.
 
-## Interactive PuTTY connection
+## Successful connection flow
 
-1. Confirm the server address, SSH port, and account from a user-provided connection profile.
-2. Open PuTTY, enter the server address, select SSH, and set the configured port.
-3. On first connection, compare the presented host-key fingerprint with a trusted provider console or administrator record. Stop if the fingerprint differs from a previously trusted value.
-4. Enter the password only at PuTTY's password prompt. PuTTY does not echo password characters.
-5. After login, run `whoami` and `hostname`. Confirm the expected account and machine before inspecting WordPress.
-
-## Interactive Plink connection
-
-With PuTTY installed, start Plink in an interactive terminal:
+1. Read the connection fields from the local credential file. Keep the file outside the repository and out of version control.
+2. Invoke Plink with the verified host, account and SSH port. The successful batch form is:
 
 ```powershell
-& "C:\Program Files\PuTTY\plink.exe" -ssh USER@HOST -P PORT
+& "C:\Program Files\PuTTY\plink.exe" -ssh -batch -pw $password -P $port "$user@$host" "whoami; hostname"
 ```
 
-Verify the host key when PuTTY prompts, using a trusted fingerprint. Enter the password only at the SSH password prompt. A password typed after the PowerShell prompt has returned is a shell command, not SSH authentication.
-
-## Reusable key-based connection
-
-For routine automation, use a dedicated SSH key loaded into Pageant or ssh-agent. Keep the private key local and restrict its permissions. Configure the host, port, account, and identity in a user-local SSH config file or PuTTY saved session. Do not commit private keys, passwords, or user-specific connection profiles.
-
-## WordPress-CLI checks
-
-After login, confirm the WordPress installation directory and WP-CLI executable from the actual server. A common command shape is:
+3. Confirm the returned account and hostname match the intended server.
+4. Run a harmless WordPress installation check before any task command:
 
 ```sh
 cd /path/to/wordpress
-wp --allow-root --skip-plugins --skip-themes core is-installed
+php /path/to/wp --allow-root --skip-plugins --skip-themes core is-installed
 ```
 
-Use the server's installed PHP and WP-CLI paths. Avoid assuming that a proxied website IP is also its SSH address. Prefer read-only inventory and reference checks before content or media changes. Back up the exact records in scope. Use WordPress Trash for recoverable deletion, then verify the saved state and public result.
+5. Use the verified site directory and WP-CLI executable for the requested read or maintenance operation. Re-read affected records and verify the result.
 
-## Password-based automation
+The successful CozyAmy check returned the expected root account, the RackNerd hostname, and a confirmed WordPress installation. The server's local WP-CLI and PHP executable paths were verified before use.
 
-PuTTY's `-pw` option exposes the password in a process command line and may expose it through diagnostics or process monitoring. Do not put it in a script, shell history, environment dump, command arguments, or output. Use an interactive password prompt for manual sessions. For unattended work, configure key-based authentication with a least-privileged account and a trusted host key.
+## Credential handling
+
+Plink's `-pw` option puts the password in the child process command line. Process-monitoring tools may expose it while the command runs. Keep the credential file local, restrict access to it, do not print the password, and do not commit the file or generated command output. For repeated or unattended access, prefer a dedicated SSH key in Pageant or ssh-agent and a least-privileged server account when the server supports that setup.
+
+Never paste the password into a PowerShell prompt. A password typed after `PS ...>` is treated as a command. In a password-prompt SSH session, PuTTY/Plink does not echo entered characters.
+
+## Host-key verification
+
+Use the established trusted PuTTY/Plink host key. On a first connection, verify the presented fingerprint against a trusted provider console or administrator record before accepting it. Stop and investigate if a previously trusted key changes. Do not use options that disable host-key checking.
 
 ## Recovery
 
-If login is rejected, do not paste the password at the PowerShell prompt. Check that the PuTTY session reached the password prompt, verify the account and keyboard layout, and retry only through the SSH prompt. Stop after repeated failures to avoid account lockouts.
+If authentication fails, verify the local credential fields, account, host, port and keyboard layout. Do not retry repeatedly after repeated failures. If the connection is successful but a remote command times out, first check the process and command output on the server before rerunning a write operation.
 

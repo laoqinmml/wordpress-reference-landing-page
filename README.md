@@ -9,7 +9,7 @@ A Codex skill that recreates a supplied webpage screenshot, mockup, or visual re
 - Scopes every CSS rule to a single page root so it cannot leak into the active WordPress theme.
 - Isolates JavaScript in an IIFE and initializes once.
 - Handles WordPress form shortcodes such as `[fluentform id="1"]`.
-- Documents a credential-safe SSH workflow for server-side WordPress maintenance.
+- Documents the established Plink SSH workflow and its credential caveats for server-side WordPress maintenance.
 
 ## Install
 
